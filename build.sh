@@ -130,6 +130,19 @@ function run_build {
             # Variables are set by envsetup.sh
             ./script/generate-release.sh "$TARGET_PRODUCT" "$BUILD_NUMBER"
 
+            read -r -p "Generated the signed release, continue generating a delta update? (y/N) " response
+            if [[ "$response" == y || "$response" == "Y" ]]; then
+                # The second-newest version (because the just-created release will have the newest version)
+                default_old_version="$(ls -1 ./releases | sort | tail -n 2 | head -n 1)"
+
+                read -r -p "Enter the old build number to use as a source for the delta update (default: $default_old_version): " old_version
+                if [[ -z "$old_version" ]]; then
+                    old_version="$default_old_version"
+                fi
+
+                ./script/generate-delta.sh "$TARGET_PRODUCT" "$old_version" "$BUILD_NUMBER"
+            fi
+
             echo
             echo "Finished! Files are in $(realpath "./releases/$BUILD_NUMBER/release-$TARGET_PRODUCT-$BUILD_NUMBER")"
         fi
