@@ -92,6 +92,13 @@ function run_build {
     source ./build/envsetup.sh
     set -u
 
+    # Build number format: ${my build number generated from the current time}_based_on_${GrapheneOS build number that this build is based on}
+    # The purpose of this is to avoid forgetting which build my build is based on when the build numbers don't match up
+    if [[ ! "$BUILD_NUMBER" == *_based_on_* ]]; then
+        export BUILD_NUMBER="${BUILD_NUMBER}_based_on_$(cd ./.repo/manifests && git describe)"
+    fi
+    echo "Modified build number is $BUILD_NUMBER"
+
     # Updating the source code without re-running adevtool seems to always (?) result in a "vendor module is outdated" error
     if [[ "$target" == "$phone_target" && "$adevtool_update_needed" == true ]]; then
         yarn --cwd ./vendor/adevtool install --immutable --ignore-scripts
