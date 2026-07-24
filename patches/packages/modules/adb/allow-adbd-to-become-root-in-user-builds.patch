@@ -1,8 +1,16 @@
 diff --git a/daemon/main.cpp b/daemon/main.cpp
-index 3d3f3024..933970a4 100644
+index 3d3f3024..40eb477c 100644
 --- a/daemon/main.cpp
 +++ b/daemon/main.cpp
-@@ -84,7 +84,7 @@ static bool should_drop_privileges() {
+@@ -75,7 +75,6 @@ static bool should_drop_privileges() {
+     // ro.secure:
+     //   Drop privileges by default. Set to 1 on userdebug and user builds.
+     bool ro_secure = android::base::GetBoolProperty("ro.secure", true);
+-    bool ro_debuggable = __android_log_is_debuggable();
+ 
+     // Drop privileges if ro.secure is set...
+     bool drop = ro_secure;
+@@ -84,7 +83,7 @@ static bool should_drop_privileges() {
      std::string prop = android::base::GetProperty("service.adb.root", "");
      bool adb_root = (prop == "1");
      bool adb_unroot = (prop == "0");
@@ -11,7 +19,7 @@ index 3d3f3024..933970a4 100644
          drop = false;
      }
      // ... and "adb unroot" lets you explicitly drop privileges.
-@@ -182,6 +182,8 @@ static void drop_privileges() {
+@@ -182,6 +181,8 @@ static void drop_privileges() {
              }
          }
      }

@@ -23,4 +23,4 @@ index fe3228c76..32179e9d1 100644
 +allow zygote { appdomain -su }:process dyntransition;
  allow zygote webview_zygote:process dyntransition;
  allow zygote app_zygote:process dyntransition;
- 
+ allow zygote zygote_next:process dyntransition;
