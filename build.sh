@@ -145,7 +145,7 @@ function run_build {
             fi
 
             echo
-            echo "Finished! Files are in $(realpath "./releases/$BUILD_NUMBER/release-$TARGET_PRODUCT-$BUILD_NUMBER")"
+            echo "Finished! Files are in $(realpath "./releases/$BUILD_NUMBER")"
         fi
     else
         echo "Error: not sure what build command to run"
