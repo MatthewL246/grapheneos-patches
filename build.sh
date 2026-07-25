@@ -122,8 +122,9 @@ function run_build {
         read -r -p "Build completed, continue generating a signed release? (y/N) " response
         if [[ "$response" == y || "$response" == Y ]]; then
 
-            # Max I saw was about 13GB, but increase it a little to be safe
-            fallocate --length 15G /tmp/free-space-test || read -r -p "Error: could not create a 15GB test file in /tmp. Generating the release will fail. Fix the problem and then continue." _
+            # Max I saw building Android 16 was about 13GB, but Android 17 increased it to about 15GB
+            # To be safe, keep it above the 16GB threshold (the default /tmp size if you have 32GB RAM)
+            fallocate --length 20G /tmp/free-space-test || read -r -p "Error: could not create a 20GB test file in /tmp. Generating the release will fail. Fix the problem and then continue." _
             rm -f /tmp/free-space-test
 
             ./script/finalize.sh
