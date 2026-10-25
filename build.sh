@@ -110,14 +110,16 @@ function run_build {
     lunch "$target"
     set -u
 
-    # 16 jobs is an arbitrary number chosen to balance build speed and system responsiveness
+    # 8 jobs is an arbitrary number chosen to balance build speed and system responsiveness
+    # Used to be 16 jobs but that ended up being too much for my 32GB of RAM, and it caused excessive swapping
+    # It's also worth noting that many of the build tasks themselves appear to be multi-threaded
     if [[ "$target" == "$emulator_target" ]]; then
         if [[ "$skip_build" != true ]]; then
-            m -j 16
+            m -j 8
         fi
         emulator
     elif [[ "$target" == "$phone_target" ]]; then
-        m -j 16 vendorbootimage vendorkernelbootimage target-files-package otatools-package
+        m -j 8 vendorbootimage vendorkernelbootimage target-files-package otatools-package
 
         read -r -p "Build completed, continue generating a signed release? (y/N) " response
         if [[ "$response" == y || "$response" == Y ]]; then
@@ -202,3 +204,4 @@ function main {
 }
 
 main "$@"
+
