@@ -1,0 +1,14 @@
+diff --git a/scripts/run-build.sh b/scripts/run-build.sh
+index ccb85f487..764d4cb30 100755
+--- a/scripts/run-build.sh
++++ b/scripts/run-build.sh
+@@ -1,8 +1,7 @@
+ #!/usr/bin/env bash
+ 
+ set -e
+-export ANDROID_QUIET_BUILD=true
+ export OUT_DIR=$2
+ source build/envsetup.sh
+ lunch ${1}
+-m "${@:3}"
++m -j 8 "${@:3}"
